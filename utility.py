@@ -1,11 +1,11 @@
 import sys
 import os
-import requests
+import requests, pyautogui, time 
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QLineEdit, QListWidget,
     QListWidgetItem, QMessageBox
 )
-from PyQt5.QtGui import QPixmap, QIcon
+from PyQt5.QtGui import QPixmap, QIcon, QFont
 from PyQt5.QtCore import Qt, QSize, QThread, pyqtSignal
 
 # -------------------------
@@ -83,7 +83,8 @@ class GifSearchApp(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("🎬 Tenor GIF Search → Filmora")
-        self.showMaximized()
+        # self.showMaximized()
+        self.resize(1400, 800)
 
         self.fetcher = None
         self.loaders = []
@@ -94,6 +95,8 @@ class GifSearchApp(QWidget):
         self.search_box = QLineEdit()
         self.search_box.setPlaceholderText("🔍 Search GIFs... (press Enter)")
         self.search_box.returnPressed.connect(self.search_gifs)
+        self.search_box.setFont(QFont("Arial", 16))
+        self.search_box.setFixedHeight(40)
         layout.addWidget(self.search_box)
 
         self.gif_list = QListWidget()
@@ -101,7 +104,7 @@ class GifSearchApp(QWidget):
         self.gif_list.setResizeMode(QListWidget.Adjust)
         self.gif_list.setSpacing(10)
         self.gif_list.setMovement(QListWidget.Static)
-        self.gif_list.setIconSize(QSize(int(self.width()), int(self.height())))
+        self.gif_list.setIconSize(QSize(250,250))
         self.gif_list.itemDoubleClicked.connect(self.import_to_filmora)
         layout.addWidget(self.gif_list)
 
@@ -130,7 +133,7 @@ class GifSearchApp(QWidget):
         self.gif_results = results
         for i, (gif_url, preview_url) in enumerate(results):
             item = QListWidgetItem()
-            item.setSizeHint(QSize(self.width() // 5, self.height() // 2))
+            item.setSizeHint(QSize(250,250))
             self.gif_list.addItem(item)
 
             loader = PreviewLoader(i, preview_url or gif_url)
@@ -176,8 +179,12 @@ class GifSearchApp(QWidget):
                 if chunk:
                     f.write(chunk)
 
-        QMessageBox.information(self, "Imported", f"✅ GIF saved to: {filepath}")
-
+        # QMessageBox.information(self, "Imported", f"✅ GIF saved to: {filepath}")
+        time.sleep(0.5) 
+        pyautogui.keyDown('alt')
+        pyautogui.press('tab')
+        pyautogui.keyUp('alt')
+        
     def closeEvent(self, event):
         if self.fetcher and self.fetcher.isRunning():
             self.fetcher.quit()
