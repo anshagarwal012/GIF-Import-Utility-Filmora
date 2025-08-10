@@ -13,7 +13,7 @@ from PyQt5.QtCore import Qt, QSize, QThread, pyqtSignal
 # -------------------------
 TENOR_API_KEY = "LIVDSRZULELA"
 FILMORA_IMPORT_FOLDER = r"C:\FilmoraAutoImport"
-RESULT_LIMIT = 100
+RESULT_LIMIT = 50
 REQUEST_TIMEOUT = 10  # seconds
 
 
@@ -26,7 +26,7 @@ class GifFetcher(QThread):
         self.query = query
 
     def run(self):
-        url = f"https://g.tenor.com/v1/search?q={self.query}&key={TENOR_API_KEY}&limit={RESULT_LIMIT}&media_filter=gif"
+        url = f"https://g.tenor.com/v1/search?q={self.query}&key={TENOR_API_KEY}&limit={RESULT_LIMIT}&media_filter=gif,tinygif"
         try:
             resp = requests.get(url, timeout=REQUEST_TIMEOUT)
             resp.raise_for_status()
